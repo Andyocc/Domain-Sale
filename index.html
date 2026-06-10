@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain For Sale</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: #111827;
+      border-radius: 22px;
+      padding: 42px 30px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 0 0 10px;
+    }
+
+    .domain {
+      font-size: 30px;
+      color: #38bdf8;
+      font-weight: bold;
+      margin: 18px 0;
+      word-break: break-word;
+    }
+
+    p {
+      color: #cbd5e1;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    form {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      background: #38bdf8;
+      color: #020617;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7dd3fc;
+    }
+
+    .small {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>This Domain Is For Sale</h1>
+
+    <div class="domain" id="domainName"></div>
+
+    <p>
+      Interested in purchasing this domain? Submit your offer below.
+      Serious inquiries only.
+    </p>
+
+    <form action="https://formspree.io/f/mqeolrbw" method="POST">
+      <input type="hidden" name="domain" id="domainField">
+
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <input type="text" name="offer" placeholder="Offer amount, e.g. $1,500">
+      <textarea name="message" placeholder="Message"></textarea>
+
+      <button type="submit">Submit Offer</button>
+    </form>
+
+    <p class="small">
+      Secure transfer can be completed through Escrow.com, Afternic, Sedo, or the buyer’s preferred registrar.
+    </p>
+  </main>
+
+  <script>
+    const domain = window.location.hostname.replace(/^www\./, "");
+    document.getElementById("domainName").textContent = domain;
+    document.getElementById("domainField").value = domain;
+  </script>
+</body>
+</html>
